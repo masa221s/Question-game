@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لعبة الأسئلة - مع الأصدقاء والعائلة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        :root {
+            --primary-color: #8a2be2;
+            --secondary-color: #4169e1;
+            --accent-color: #ffd700;
+            --light-color: #f8f9fa;
+            --dark-color: #1a1a2e;
+            --gray-color: #6c757d;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --card-bg: #ffffff;
+            --shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--dark-color);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* صفحة البداية */
+        .start-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 90vh;
+            text-align: center;
+            padding: 20px;
+            color: white;
+            animation: fadeIn 1s ease;
+        }
+
+        .logo {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .game-title {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            color: white;
+            text-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .game-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: #f0f0f0;
+            max-width: 800px;
+        }
+
+        .start-btn {
+            background-color: var(--accent-color);
+            color: var(--dark-color);
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.2);
+            background-color: #ffed4e;
+        }
+
+        .instructions {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 40px;
+            max-width: 800px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .instructions h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--accent-color);
+        }
+
+        .instructions ul {
+            list-style-type: none;
+            text-align: right;
+        }
+
+        .instructions li {
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            padding-right: 10px;
+            position: relative;
+        }
+
+        .instructions li:before {
+            content: "•";
+            color: var(--accent-color);
+            font-size: 1.5rem;
+            position: absolute;
+            right: -15px;
+        }
+
+        /* صفحة اللعبة */
+        .game-page {
+            display: none;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            flex-wrap: wrap;
+        }
+
+        .game-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .back-btn {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-btn:hover {
+            background-color: #3152c1;
+            transform: translateX(-5px);
+        }
+
+        .reset-btn {
+            background-color: var(--danger-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .reset-btn:hover {
+            background-color: #c82333;
+            transform: scale(1.05);
+        }
+
+        .stats {
+            display: flex;
+            gap: 15px;
+            font-size: 1.2rem;
+            color: var(--dark-color);
+        }
+
+        .stat {
+            background-color: rgba(138, 43, 226, 0.1);
+            padding: 8px 15px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .numbers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .numbers-grid {
+                grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+                gap: 10px;
+            }
+        }
+
+        .number-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 70px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            user-select: none;
+        }
+
+        @media (max-width: 768px) {
+            .number-card {
+                height: 60px;
+                font-size: 1.5rem;
+            }
+        }
+
+        .number-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .number-card.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .number-card.used {
+            background-color: var(--gray-color);
+            color: #aaa;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .number-card.used:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* نافذة السؤال */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .question-modal {
+            background: linear-gradient(135deg, #ffffff, #f8f9fa);
+            border-radius: 25px;
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            animation: slideUp 0.4s ease;
+            position: relative;
+            border: 5px solid var(--accent-color);
+        }
+
+        .question-number {
+            position: absolute;
+            top: -20px;
+            right: 30px;
+            background-color: var(--primary-color);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .question-text {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            color: var(--dark-color);
+            line-height: 1.4;
+        }
+
+        .close-modal {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 0 auto;
+        }
+
+        .close-modal:hover {
+            background-color: #3152c1;
+            transform: scale(1.05);
+        }
+
+        .instruction-note {
+            margin-top: 25px;
+            font-size: 1.2rem;
+            color: var(--gray-color);
+            font-style: italic;
+            border-top: 1px dashed #ddd;
+            padding-top: 15px;
+        }
+
+        /* رسائل التنبيه */
+        .alert {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            left: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: var(--success-color);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            font-weight: 600;
+            z-index: 1001;
+            display: none;
+            animation: slideDown 0.3s ease;
+        }
+
+        .alert.error {
+            background-color: var(--danger-color);
+        }
+
+        /* التذييل */
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 30px;
+            padding: 20px;
+            font-size: 1.1rem;
+            opacity: 0.8;
+        }
+
+        /* الرسوم المتحركة */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .pulse {
+            animation: pulse 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- صفحة البداية -->
+        <div class="start-page" id="startPage">
+            <div class="logo">
+                <i class="fas fa-gamepad"></i>
+            </div>
+            <h1 class="game-title">لعبة الأسئلة </h1>
+            <p class="game-subtitle">اختبر معرفتك بأصدقائك وعائلتك من خلال 100 سؤال شخصي وممتع! .</p>
+            
+            <button class="start-btn" id="startBtn">
+                <i class="fas fa-play-circle"></i>
+                ابدأ اللعب
+            </button>
+            
+            <div class="instructions">
+                <h3>كيفية اللعب:</h3>
+                <ul>
+                    <li>اختر أي رقم من 1 إلى 100 لرؤية السؤال الخاص به</li>
+                    <li>اقرأ السؤال بصوت عالٍ وأجب عليه شفهياً</li>
+                    <li>بعد الإجابة، سيتم تعطيل الرقم ليظهر أنك استخدمته</li>
+                    <li>استمر في اختيار الأرقام حتى تنتهي من جميع الأسئلة</li>
+                    <li>يمكنك إعادة تعيين اللعبة في أي وقت لبدء جولة جديدة</li>
+                    <li>اللعبة تحفظ تقدمك تلقائياً حتى إذا أغلقت المتصفح</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- صفحة اللعبة -->
+        <div class="game-page" id="gamePage">
+            <div class="header">
+                <div class="game-info">
+                    <button class="back-btn" id="backBtn">
+                        <i class="fas fa-arrow-right"></i>
+                        العودة
+                    </button>
+                    <h2>لعبة الأسئلة الحماسية</h2>
+                </div>
+                
+                <div class="header-controls">
+                    <button class="reset-btn" id="resetBtn">
+                        <i class="fas fa-redo"></i>
+                        إعادة تعيين
+                    </button>
+                    
+                    <div class="stats">
+                        <div class="stat">
+                            <i class="fas fa-check-circle"></i>
+                            <span id="usedCount">0</span> مستخدم
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-question-circle"></i>
+                            <span id="remainingCount">100</span> متبقي
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="numbers-grid" id="numbersGrid">
+                <!-- سيتم إنشاء الأرقام من 1 إلى 100 بواسطة JavaScript -->
+            </div>
+            
+            <div class="footer">
+                <p>تذكر: لا توجد إجابات صحيحة أو خاطئة، الهدف هو التعرف على بعضكم أكثر والاستمتاع بالوقت معاً!</p>
+                <p>اللعبة تعمل بدون إنترنت بعد التحميل الأولي</p>
+            </div>
+        </div>
+
+        <!-- نافذة السؤال -->
+        <div class="modal-overlay" id="modalOverlay" style="display: none;">
+            <div class="question-modal">
+                <div class="question-number" id="questionNumber">1</div>
+                <div class="question-text" id="questionText"></div>
+                <button class="close-modal" id="closeModal">
+                    <i class="fas fa-check"></i>
+                    حسنًا، لقد أجبت
+                </button>
+                <div class="instruction-note">
+                    <i class="fas fa-volume-up"></i>
+                    اقرأ السؤال بصوت عالٍ وأجب عليه شفهياً مع المجموعة
+                </div>
+            </div>
+        </div>
+
+        <!-- رسائل التنبيه -->
+        <div class="alert" id="alertMessage"></div>
+    </div>
+
+    <script>
+        // قائمة الأسئلة (100 سؤال)
+        const questions = [
+            "أكثر شي بتضيع وقتك عليه؟",
+            "عادة غريبة بتعملها ؟",
+            "آخر شي ضحكك من قلبك؟",
+            "لو صحيت مشهور، أول شي بتعمله؟",
+            "أكتر كلمة بتستعملها بدون ما تنتبه؟",
+            "اجمل شيء في شكلك؟",
+            "لو كنت خفي شو اول شي بتعمله؟",
+            "مين أكتر شخص ممكن تتحمله بمساوئه؟",
+            "أكتر موقف محرج صار معك؟",
+            "شي بتأجله دايمًا؟",
+            "لو بتغير اسمك، شو بتختار؟",
+            "أكتر أكلة بتاكلها حتى لو شبعت؟",
+            "عادة سيئة نفسك تتركها؟",
+            "شو أكتر شي بتخاف يطلع عنك؟",
+            "موقف بسيط بس لليوم بتتذكره؟",
+            "صوت بتكرهه؟",
+            "شو أول شي بتفكر فيه لما تصحى؟",
+            "شي بتعمله لما تتوتر؟",
+            "آخر مرة ضحكت على نفسك؟",
+            "شي حقيقي عنك بس مستحيل تعترف فيه عادة؟",
+            "شو أكتر قرار ندمت عليه؟",
+            "شي نفسك تعمله بس خايف؟",
+            "مين أكتر شخص أثر بحياتك؟",
+            "شو أكتر شي بتغار منه؟",
+            "متى حسيت حالك قوي فعلًا؟",
+            "شو أكتر شي بخوفك بالمستقبل؟",
+            "سر صغير ما بتحكيه عادة؟",
+            "شو أكتر شي بخليك تعصب؟",
+            "شخص خذلك بس سامحته؟",
+            "شو أكتر شي بتكرهه بحالك؟",
+            "شو بتعمل لما تنكسر؟",
+            "شو حلمك الحقيقي؟",
+            "مين أكتر شخص فاهمك؟",
+            "متى حسيت إنك فشلت؟",
+            "شي نفسك تغيره بالماضي؟",
+            "شو أكتر شي بخليك تبكي؟",
+            "بتسامح بسهولة ولا لا؟",
+            "شو أكبر كذبة قلتها؟",
+            "متى آخر مرة خفت؟",
+            "شو أغلى شي عندك؟",
+            "كيف بتوصف نفسك بثلاث كلمات؟",
+            "شو أكبر نقطة ضعف عندك؟",
+            "شو الشي اللي بخليك تحس بالأمان؟",
+            "شو رأيك الحقيقي عن نفسك؟",
+            "شو بتعمل لما تكون لحالك؟",
+            "بتحب تكون قائد ولا تابع؟",
+            "شو أكتر شي بتتمنى الناس تفهمه عنك؟",
+            "متى حسيت إنك مش مفهوم؟",
+            "شو الفرق بينك وبين صورتك قدام الناس؟",
+            "شو بتخاف الناس تعرفه عنك؟",
+            "شو بيعني النجاح بالنسبة إلك؟",
+            "لو بدك تنصح نفسك الصغيرة، شو بتحكي؟",
+            "شو بتختار: راحة ولا طموح؟",
+            "شو أكتر شي بيخليك تحس بالفخر؟",
+            "متى حسيت إنك ناضج؟",
+            "شو أكتر شي بتندم عليه؟",
+            "شو بتعمل لما تخيب توقعاتك؟",
+            "شو الشي اللي دايمًا بتخبّيه عن الناس؟",
+            "بتحب الوحدة ولا بتخاف منها؟",
+            "شو أكتر شي بيكسرك؟",
+            "بتحب تكون محور الاهتمام؟",
+            "كيف الناس بتشوفك؟",
+            "شو أول انطباع بياخده الناس عنك؟",
+            "مين أكتر شخص بتثق فيه؟",
+            "بتفضل تواجه ولا تهرب؟",
+            "شو أسوأ صفة بشخص قريب منك؟",
+            "مين أكتر شخص بتشتاقله؟",
+            "بتغار ولا بتتجاهل؟",
+            "شو بتعمل لما تنجرح؟",
+            "بتحب تعتذر ولا تستنى؟",
+            "شو أكتر شي بتزعلك من الناس؟",
+            "بتفضل تسمع ولا تحكي؟",
+            "شو أكتر شي بخليك تحترم شخص؟",
+            "شو أسوأ خيبة أمل صارت معك؟",
+            "مين الشخص اللي بتصعب عليك مواجهته؟",
+            "بتحب تعيش اللحظة ولا تخطط؟",
+            "شو الشي اللي بيخليك تغير رأيك؟",
+            "بتحب الناس الصريحة ولا اللطيفة؟",
+            "شو أكتر شي بتسامح عليه؟",
+            "مين الشخص اللي بتخاف تخسره؟",
+            "كلمة توصفك؟",
+            "أكثر شي بتحبه بالناس؟",
+            "أكثر شي بتكرهه بالناس؟",
+            "قرار صح؟",
+            "قرار غلط؟",
+            "شخص ما بتنساه؟",
+            "موقف غيرك؟",
+            "شغلة تافهة بتضحكك؟",
+            "شي نفسك تحققه؟",
+            "شي مستعد تضحّي عشانه؟",
+            "شي بخوفك؟",
+            "فترة نفسك ترجع؟",
+            "شي بيحفزك؟",
+            "شي بتندم عليه؟",
+            "شي بتفتخر فيه؟",
+            "شي بتشتاقله؟",
+            "شي تعلمته بالطريقة الصعبة؟",
+            "ابعد مكان وصلته؟",
+            "شي مخبيه؟",
+            "شي بتتمنى يصير بالمستقبل؟"
+        ];
+
+        // عناصر DOM
+        const startPage = document.getElementById('startPage');
+        const gamePage = document.getElementById('gamePage');
+        const startBtn = document.getElementById('startBtn');
+        const backBtn = document.getElementById('backBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const numbersGrid = document.getElementById('numbersGrid');
+        const modalOverlay = document.getElementById('modalOverlay');
+        const questionNumber = document.getElementById('questionNumber');
+        const questionText = document.getElementById('questionText');
+        const closeModal = document.getElementById('closeModal');
+        const usedCountElement = document.getElementById('usedCount');
+        const remainingCountElement = document.getElementById('remainingCount');
+        const alertMessage = document.getElementById('alertMessage');
+
+        // حالة اللعبة
+        let usedNumbers = [];
+        let currentQuestionNumber = 0;
+
+        // تهيئة اللعبة
+        function initGame() {
+            // تحميل الأرقام المستخدمة من localStorage
+            const savedUsedNumbers = localStorage.getItem('usedNumbers');
+            if (savedUsedNumbers) {
+                usedNumbers = JSON.parse(savedUsedNumbers);
+            }
+            
+            // إنشاء شبكة الأرقام
+            createNumberGrid();
+            
+            // تحديث الإحصائيات
+            updateStats();
+        }
+
+        // إنشاء شبكة الأرقام من 1 إلى 100
+        function createNumberGrid() {
+            numbersGrid.innerHTML = '';
+            
+            for (let i = 1; i <= 100; i++) {
+                const numberCard = document.createElement('div');
+                numberCard.className = 'number-card';
+                numberCard.textContent = i;
+                
+                // إذا كان الرقم مستخدمًا، أضف فئة used
+                if (usedNumbers.includes(i)) {
+                    numberCard.classList.add('used');
+                }
+                
+                // إضافة حدث النقر
+                numberCard.addEventListener('click', () => selectNumber(i));
+                
+                numbersGrid.appendChild(numberCard);
+            }
+        }
+
+        // اختيار رقم
+        function selectNumber(number) {
+            // إذا كان الرقم مستخدمًا، لا تفعل شيئًا
+            if (usedNumbers.includes(number)) {
+                return;
+            }
+            
+            currentQuestionNumber = number;
+            
+            // تحديث نافذة السؤال
+            questionNumber.textContent = number;
+            questionText.textContent = questions[number - 1];
+            
+            // إظهار نافذة السؤال
+            modalOverlay.style.display = 'flex';
+            
+            // تعطيل التمرير في الخلفية
+            document.body.style.overflow = 'hidden';
+        }
+
+        // إغلاق نافذة السؤال
+        function closeQuestionModal() {
+            // إخفاء نافذة السؤال
+            modalOverlay.style.display = 'none';
+            
+            // تمييز الرقم كمستخدم
+            if (currentQuestionNumber && !usedNumbers.includes(currentQuestionNumber)) {
+                usedNumbers.push(currentQuestionNumber);
+                saveGameState();
+                updateStats();
+                
+                // تحديث مظهر الرقم
+                const numberCard = document.querySelector(`.number-card:nth-child(${currentQuestionNumber})`);
+                if (numberCard) {
+                    numberCard.classList.remove('active');
+                    numberCard.classList.add('used');
+                }
+                
+                // إظهار رسالة نجاح
+                showAlert(`تم استخدام السؤال رقم ${currentQuestionNumber}`, 'success');
+            }
+            
+            // إعادة تمكين التمرير
+            document.body.style.overflow = 'auto';
+            currentQuestionNumber = 0;
+        }
+
+        // حفظ حالة اللعبة في localStorage
+        function saveGameState() {
+            localStorage.setItem('usedNumbers', JSON.stringify(usedNumbers));
+        }
+
+        // تحديث الإحصائيات
+        function updateStats() {
+            const usedCount = usedNumbers.length;
+            const remainingCount = 100 - usedCount;
+            
+            usedCountElement.textContent = usedCount;
+            remainingCountElement.textContent = remainingCount;
+        }
+
+        // إعادة تعيين اللعبة
+        function resetGame() {
+            if (usedNumbers.length === 0) {
+                showAlert('لا توجد أسئلة مستخدمة لإعادة التعيين', 'error');
+                return;
+            }
+            
+            if (confirm('هل أنت متأكد من إعادة تعيين اللعبة؟ سيتم مسح جميع التقدم الحالي.')) {
+                usedNumbers = [];
+                saveGameState();
+                createNumberGrid();
+                updateStats();
+                showAlert('تمت إعادة تعيين اللعبة بنجاح!', 'success');
+            }
+        }
+
+        // إظهار رسالة تنبيه
+        function showAlert(message, type = 'success') {
+            alertMessage.textContent = message;
+            alertMessage.className = `alert ${type}`;
+            alertMessage.style.display = 'block';
+            
+            // إخفاء الرسالة بعد 3 ثوان
+            setTimeout(() => {
+                alertMessage.style.display = 'none';
+            }, 3000);
+        }
+
+        // الانتقال من صفحة البداية إلى صفحة اللعبة
+        startBtn.addEventListener('click', () => {
+            startPage.style.display = 'none';
+            gamePage.style.display = 'block';
+            initGame();
+        });
+
+        // العودة إلى صفحة البداية
+        backBtn.addEventListener('click', () => {
+            if (confirm('هل تريد العودة إلى الصفحة الرئيسية؟ سيتم حفظ تقدمك الحالي.')) {
+                gamePage.style.display = 'none';
+                startPage.style.display = 'flex';
+            }
+        });
+
+        // إعادة تعيين اللعبة
+        resetBtn.addEventListener('click', resetGame);
+
+        // إغلاق نافذة السؤال
+        closeModal.addEventListener('click', closeQuestionModal);
+
+        // إغلاق نافذة السؤال بالضغط على الخلفية
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) {
+                closeQuestionModal();
+            }
+        });
+
+        // إغلاق نافذة السؤال بالضغط على زر Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modalOverlay.style.display === 'flex') {
+                closeQuestionModal();
+            }
+        });
+
+        // تهيئة الموقع عند التحميل
+        document.addEventListener('DOMContentLoaded', () => {
+            // إضافة تأثير دخول للصفحة الرئيسية
+            startPage.style.opacity = '0';
+            setTimeout(() => {
+                startPage.style.transition = 'opacity 0.5s ease';
+                startPage.style.opacity = '1';
+            }, 100);
+            
+            // عرض رسالة ترحيبية
+            setTimeout(() => {
+                showAlert('مرحباً! اضغط على ابدأ اللعب للاستمتاع بلعبة الأسئلة مع أصدقائك وعائلتك', 'success');
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
